@@ -289,11 +289,23 @@ proc track*(b: D3DBackend; obj: pointer; kind: LiveObjKind; bytes: int;
             name: string) =
   ## Ставит COM-объект на учёт. Каждый объект регистрируется по одному
   ## указателю: ресурс и каждый его view отдельно.
+  ##
+  ## Повторная регистрация того же указателя НЕ увеличивает счётчик.
+  ## Это не педантизм: Direct3D 11 дедуплицирует неизменяемые состояния
+  ## (input layout, rasterizer, depth-stencil, blend) — два конвейера с
+  ## одинаковыми параметрами получают ОДИН COM-объект. Учёт по указателю
+  ## тогда обязан считать его один раз, иначе destroy первого конвейера
+  ## снимает запись, а destroy второго ничего не находит, и в сводке
+  ## навсегда остаются «лишние» состояния. Именно так два конвейера
+  ## тесселяции показывали восемь состояний вместо шести и «текли» на два
+  ## объекта за каждый Drawable.
   if obj == nil: return
   acquire(b.regLock)
+  let already = b.live.hasKey(obj)
   b.live[obj] = LiveObj(kind: kind, bytes: bytes, name: name)
-  inc b.liveBytes[kind], bytes
-  inc b.liveCount[kind]
+  if not already:
+    inc b.liveBytes[kind], bytes
+    inc b.liveCount[kind]
   release(b.regLock)
 
 proc untrack*(b: D3DBackend; obj: pointer): LiveObj =
