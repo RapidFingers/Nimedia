@@ -1,0 +1,425 @@
+Direct3D 11 · Direct3D 11
+Слой отладки: включён, liveObjectReport доступен
+Хронология: 0–5 c чисто · 5–15 c утечка · отчёты на 10 и 15 c · Esc — выход
+
+--- «Чисто»: партия создаётся и уничтожается целиком, сводка должна стоять
+[Чисто · t = 1.0 c] 4.39 МиБ · 4 объектов (текстур 0, буферов 1) · дельта за секунду: 0 байт / 0 об.
+[Чисто · t = 2.0 c] 4.39 МиБ · 4 объектов (текстур 0, буферов 1) · дельта за секунду: 0 байт / 0 об.
+[Чисто · t = 3.0 c] 4.39 МиБ · 4 объектов (текстур 0, буферов 1) · дельта за секунду: 0 байт / 0 об.
+[Чисто · t = 4.0 c] 4.39 МиБ · 4 объектов (текстур 0, буферов 1) · дельта за секунду: 0 байт / 0 об.
+--- «Утечка»: каждая третья текстура и буфер выживает, сводка растёт
+[Утечка · t = 5.0 c] 4.39 МиБ · 4 объектов (текстур 0, буферов 1) · дельта за секунду: 0 байт / 0 об.
+[Утечка · t = 6.0 c] 6.89 МиБ · 28 объектов (текстур 8, буферов 9) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 7.0 c] 9.39 МиБ · 52 объектов (текстур 16, буферов 17) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 8.0 c] 11.89 МиБ · 76 объектов (текстур 24, буферов 25) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 9.1 c] 14.39 МиБ · 100 объектов (текстур 32, буферов 33) · дельта за секунду: 2621440 байт / 24 об.
+=== Отчёт 1 · 10 c, утечка идёт — сравните со следующим ===
+Using ID3D11Debug::ReportLiveDeviceObjects with D3D11_RLDO_DETAIL will help drill into object lifetimes. Objects with Refcount=0 and IntRef=0 will be eventually destroyed through typical Immediate Context usage. However, if the application requires these objects to be destroyed sooner, ClearState followed by Flush on the Immediate Context will realize their destruction.
+Live ID3D11Device at 0x000001E76FEFDFB0, Refcount: 129
+	Live ID3D11Context at 0x000001E76FF1A1D0, Refcount: 1, IntRef: 1
+	Live IDXGISwapChain at 0x000001E774634220, Refcount: 1
+	Live ID3D11RenderTargetView at 0x000001E77026C9C0, Name: swapchain.rtv, Refcount: 1, IntRef: 0
+	Live ID3D11DepthStencilView at 0x000001E7746712D0, Name: swapchain.dsv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774632850, Name: uniform-b0, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3A80, Name: leak-texture-20-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774652D10, Name: leak-texture-20-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B4ED0, Name: leak-texture-20-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77469B290, Name: leak-texture-20-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7702D7B20, Name: leak-buffer-20-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746B5630, Name: leak-buffer-20-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B46B0, Name: leak-texture-21-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746C9300, Name: leak-texture-21-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3670, Name: leak-texture-21-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746B5A20, Name: leak-texture-21-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DE6E0, Name: leak-buffer-21-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DF200, Name: leak-buffer-21-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B4AC0, Name: leak-texture-22-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7702579D0, Name: leak-texture-22-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3E90, Name: leak-texture-22-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E770257C70, Name: leak-texture-22-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DFD50, Name: leak-buffer-22-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746E2580, Name: leak-buffer-22-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B42A0, Name: leak-texture-23-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746E0140, Name: leak-texture-23-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E6C00, Name: leak-texture-23-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746926E0, Name: leak-texture-23-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746E30D0, Name: leak-buffer-23-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EF510, Name: leak-buffer-23-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E5BC0, Name: leak-texture-24-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746E34C0, Name: leak-texture-24-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7C40, Name: leak-texture-24-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746F0850, Name: leak-texture-24-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EF900, Name: leak-buffer-24-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FA150, Name: leak-buffer-24-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E53A0, Name: leak-texture-25-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746EFCF0, Name: leak-texture-25-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E67F0, Name: leak-texture-25-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FBAD0, Name: leak-texture-25-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EE680, Name: leak-buffer-25-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FCBD0, Name: leak-buffer-25-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E57B0, Name: leak-texture-26-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746EEA70, Name: leak-texture-26-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7420, Name: leak-texture-26-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FC180, Name: leak-texture-26-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FC420, Name: leak-buffer-26-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747013D0, Name: leak-buffer-26-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E5FD0, Name: leak-texture-27-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FC810, Name: leak-texture-27-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4360, Name: leak-texture-27-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747027D0, Name: leak-texture-27-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470B7E0, Name: leak-buffer-27-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C010, Name: leak-buffer-27-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7010, Name: leak-texture-28-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701AB0, Name: leak-texture-28-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4B80, Name: leak-texture-28-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702D10, Name: leak-texture-28-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470CBE0, Name: leak-buffer-28-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470CFD0, Name: leak-buffer-28-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4F90, Name: leak-texture-29-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702FB0, Name: leak-texture-29-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E63E0, Name: leak-texture-29-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702290, Name: leak-texture-29-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470BC20, Name: leak-buffer-29-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470D3C0, Name: leak-buffer-29-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4770, Name: leak-texture-30-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701D50, Name: leak-texture-30-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7830, Name: leak-texture-30-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774703250, Name: leak-texture-30-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C400, Name: leak-buffer-30-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470D7B0, Name: leak-buffer-30-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E3F50, Name: leak-texture-31-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701FF0, Name: leak-texture-31-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA4E0, Name: leak-texture-31-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702530, Name: leak-texture-31-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C7F0, Name: leak-buffer-31-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472A790, Name: leak-buffer-31-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E98B0, Name: leak-texture-32-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701810, Name: leak-texture-32-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8C80, Name: leak-texture-32-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702A70, Name: leak-texture-32-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472A3A0, Name: leak-buffer-32-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472AB80, Name: leak-buffer-32-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB110, Name: leak-texture-33-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747034F0, Name: leak-texture-33-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB520, Name: leak-texture-33-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736AF0, Name: leak-texture-33-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472AF70, Name: leak-buffer-33-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472B360, Name: leak-buffer-33-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E9090, Name: leak-texture-34-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736D90, Name: leak-texture-34-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA0D0, Name: leak-texture-34-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738A70, Name: leak-texture-34-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472B750, Name: leak-buffer-34-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728030, Name: leak-buffer-34-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8050, Name: leak-texture-35-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738D10, Name: leak-texture-35-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E9CC0, Name: leak-texture-35-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737D50, Name: leak-texture-35-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472BB40, Name: leak-buffer-35-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747297D0, Name: leak-buffer-35-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E94A0, Name: leak-texture-36-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738530, Name: leak-texture-36-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA8F0, Name: leak-texture-36-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747387D0, Name: leak-texture-36-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728420, Name: leak-buffer-36-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774729BC0, Name: leak-buffer-36-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8460, Name: leak-texture-37-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738FB0, Name: leak-texture-37-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8870, Name: leak-texture-37-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737AB0, Name: leak-texture-37-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774729FB0, Name: leak-buffer-37-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728810, Name: leak-buffer-37-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EAD00, Name: leak-texture-38-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736310, Name: leak-texture-38-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB930, Name: leak-texture-38-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747372D0, Name: leak-texture-38-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728C00, Name: leak-buffer-38-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728FF0, Name: leak-buffer-38-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476D180, Name: leak-texture-39-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737030, Name: leak-texture-39-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476DDB0, Name: leak-texture-39-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737FF0, Name: leak-texture-39-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747293E0, Name: leak-buffer-39-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774775D40, Name: leak-buffer-39-3, Refcount: 1, IntRef: 0
+Live                  ID3D11Context :      1
+Live                 IDXGISwapChain :      1
+Live         ID3D11RenderTargetView :      1
+Live         ID3D11DepthStencilView :      1
+Live                   ID3D11Buffer :     41
+Live                ID3D11Texture2D :     40
+Live       ID3D11ShaderResourceView :     40
+
+[Утечка · t = 10.1 c] 16.89 МиБ · 124 объектов (текстур 40, буферов 41) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 11.1 c] 19.39 МиБ · 148 объектов (текстур 48, буферов 49) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 12.1 c] 21.89 МиБ · 172 объектов (текстур 56, буферов 57) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 13.1 c] 24.39 МиБ · 196 объектов (текстур 64, буферов 65) · дельта за секунду: 2621440 байт / 24 об.
+[Утечка · t = 14.1 c] 26.89 МиБ · 220 объектов (текстур 72, буферов 73) · дельта за секунду: 2621440 байт / 24 об.
+--- «Стабильно»: утечка остановлена, сводка плоская, но на новом уровне
+=== Отчёт 2 · 15 c, утечка остановлена — новые leak-* в нём называются именами выше ===
+Live ID3D11Device at 0x000001E76FEFDFB0, Refcount: 243
+	Live ID3D11Context at 0x000001E76FF1A1D0, Refcount: 1, IntRef: 1
+	Live IDXGISwapChain at 0x000001E774634220, Refcount: 1
+	Live ID3D11RenderTargetView at 0x000001E77026C9C0, Name: swapchain.rtv, Refcount: 1, IntRef: 0
+	Live ID3D11DepthStencilView at 0x000001E7746712D0, Name: swapchain.dsv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774632850, Name: uniform-b0, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3A80, Name: leak-texture-20-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774652D10, Name: leak-texture-20-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B4ED0, Name: leak-texture-20-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77469B290, Name: leak-texture-20-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7702D7B20, Name: leak-buffer-20-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746B5630, Name: leak-buffer-20-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B46B0, Name: leak-texture-21-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746C9300, Name: leak-texture-21-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3670, Name: leak-texture-21-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746B5A20, Name: leak-texture-21-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DE6E0, Name: leak-buffer-21-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DF200, Name: leak-buffer-21-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B4AC0, Name: leak-texture-22-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7702579D0, Name: leak-texture-22-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B3E90, Name: leak-texture-22-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E770257C70, Name: leak-texture-22-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746DFD50, Name: leak-buffer-22-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746E2580, Name: leak-buffer-22-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746B42A0, Name: leak-texture-23-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746E0140, Name: leak-texture-23-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E6C00, Name: leak-texture-23-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746926E0, Name: leak-texture-23-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746E30D0, Name: leak-buffer-23-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EF510, Name: leak-buffer-23-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E5BC0, Name: leak-texture-24-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746E34C0, Name: leak-texture-24-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7C40, Name: leak-texture-24-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746F0850, Name: leak-texture-24-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EF900, Name: leak-buffer-24-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FA150, Name: leak-buffer-24-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E53A0, Name: leak-texture-25-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746EFCF0, Name: leak-texture-25-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E67F0, Name: leak-texture-25-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FBAD0, Name: leak-texture-25-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746EE680, Name: leak-buffer-25-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FCBD0, Name: leak-buffer-25-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E57B0, Name: leak-texture-26-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746EEA70, Name: leak-texture-26-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7420, Name: leak-texture-26-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FC180, Name: leak-texture-26-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7746FC420, Name: leak-buffer-26-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747013D0, Name: leak-buffer-26-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E5FD0, Name: leak-texture-27-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7746FC810, Name: leak-texture-27-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4360, Name: leak-texture-27-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747027D0, Name: leak-texture-27-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470B7E0, Name: leak-buffer-27-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C010, Name: leak-buffer-27-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7010, Name: leak-texture-28-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701AB0, Name: leak-texture-28-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4B80, Name: leak-texture-28-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702D10, Name: leak-texture-28-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470CBE0, Name: leak-buffer-28-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470CFD0, Name: leak-buffer-28-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4F90, Name: leak-texture-29-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702FB0, Name: leak-texture-29-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E63E0, Name: leak-texture-29-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702290, Name: leak-texture-29-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470BC20, Name: leak-buffer-29-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470D3C0, Name: leak-buffer-29-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E4770, Name: leak-texture-30-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701D50, Name: leak-texture-30-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E7830, Name: leak-texture-30-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774703250, Name: leak-texture-30-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C400, Name: leak-buffer-30-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470D7B0, Name: leak-buffer-30-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E3F50, Name: leak-texture-31-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701FF0, Name: leak-texture-31-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA4E0, Name: leak-texture-31-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702530, Name: leak-texture-31-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77470C7F0, Name: leak-buffer-31-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472A790, Name: leak-buffer-31-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E98B0, Name: leak-texture-32-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774701810, Name: leak-texture-32-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8C80, Name: leak-texture-32-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774702A70, Name: leak-texture-32-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472A3A0, Name: leak-buffer-32-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472AB80, Name: leak-buffer-32-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB110, Name: leak-texture-33-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747034F0, Name: leak-texture-33-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB520, Name: leak-texture-33-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736AF0, Name: leak-texture-33-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472AF70, Name: leak-buffer-33-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472B360, Name: leak-buffer-33-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E9090, Name: leak-texture-34-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736D90, Name: leak-texture-34-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA0D0, Name: leak-texture-34-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738A70, Name: leak-texture-34-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472B750, Name: leak-buffer-34-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728030, Name: leak-buffer-34-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8050, Name: leak-texture-35-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738D10, Name: leak-texture-35-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E9CC0, Name: leak-texture-35-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737D50, Name: leak-texture-35-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77472BB40, Name: leak-buffer-35-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747297D0, Name: leak-buffer-35-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E94A0, Name: leak-texture-36-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738530, Name: leak-texture-36-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EA8F0, Name: leak-texture-36-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747387D0, Name: leak-texture-36-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728420, Name: leak-buffer-36-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774729BC0, Name: leak-buffer-36-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8460, Name: leak-texture-37-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738FB0, Name: leak-texture-37-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746E8870, Name: leak-texture-37-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737AB0, Name: leak-texture-37-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774729FB0, Name: leak-buffer-37-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728810, Name: leak-buffer-37-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EAD00, Name: leak-texture-38-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736310, Name: leak-texture-38-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7746EB930, Name: leak-texture-38-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747372D0, Name: leak-texture-38-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728C00, Name: leak-buffer-38-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774728FF0, Name: leak-buffer-38-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476D180, Name: leak-texture-39-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737030, Name: leak-texture-39-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476DDB0, Name: leak-texture-39-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737FF0, Name: leak-texture-39-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747293E0, Name: leak-buffer-39-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774775D40, Name: leak-buffer-39-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476D590, Name: leak-texture-40-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774739790, Name: leak-texture-40-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476D9A0, Name: leak-texture-40-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774739250, Name: leak-texture-40-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774778890, Name: leak-buffer-40-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747784A0, Name: leak-buffer-40-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476E1C0, Name: leak-texture-41-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747394F0, Name: leak-texture-41-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476FA20, Name: leak-texture-41-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774739A30, Name: leak-texture-41-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747774E0, Name: leak-buffer-41-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774778C80, Name: leak-buffer-41-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476CD70, Name: leak-texture-42-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737570, Name: leak-texture-42-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476E9E0, Name: leak-texture-42-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774737810, Name: leak-texture-42-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774777CC0, Name: leak-buffer-42-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747778D0, Name: leak-buffer-42-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476E5D0, Name: leak-texture-43-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736070, Name: leak-texture-43-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476EDF0, Name: leak-texture-43-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774738290, Name: leak-texture-43-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774775170, Name: leak-buffer-43-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774775560, Name: leak-buffer-43-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476F200, Name: leak-texture-44-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747365B0, Name: leak-texture-44-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476F610, Name: leak-texture-44-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774739CD0, Name: leak-texture-44-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774775950, Name: leak-buffer-44-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774776130, Name: leak-buffer-44-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476FE30, Name: leak-texture-45-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E774736850, Name: leak-texture-45-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476C140, Name: leak-texture-45-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478B6C0, Name: leak-texture-45-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774776910, Name: leak-buffer-45-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747770F0, Name: leak-buffer-45-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774770240, Name: leak-texture-46-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478C3E0, Name: leak-texture-46-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476C550, Name: leak-texture-46-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478CE60, Name: leak-texture-46-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774776D00, Name: leak-buffer-46-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774776520, Name: leak-buffer-46-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774770650, Name: leak-texture-47-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478B960, Name: leak-texture-47-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E77476C960, Name: leak-texture-47-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478BC00, Name: leak-texture-47-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747780B0, Name: leak-buffer-47-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774799170, Name: leak-buffer-47-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774773300, Name: leak-texture-48-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478BEA0, Name: leak-texture-48-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774773B20, Name: leak-texture-48-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478C140, Name: leak-texture-48-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774798990, Name: leak-buffer-48-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774799560, Name: leak-buffer-48-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774771AA0, Name: leak-texture-49-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478C680, Name: leak-texture-49-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774771690, Name: leak-texture-49-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478D8E0, Name: leak-texture-49-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774797DC0, Name: leak-buffer-49-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774799950, Name: leak-buffer-49-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747726D0, Name: leak-texture-50-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478D640, Name: leak-texture-50-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774770A60, Name: leak-texture-50-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478C920, Name: leak-texture-50-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774799D40, Name: leak-buffer-50-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77479A130, Name: leak-buffer-50-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774771EB0, Name: leak-texture-51-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478A460, Name: leak-texture-51-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747722C0, Name: leak-texture-51-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478CBC0, Name: leak-texture-51-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77479A910, Name: leak-buffer-51-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747985A0, Name: leak-buffer-51-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774770E70, Name: leak-texture-52-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478AEE0, Name: leak-texture-52-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774772AE0, Name: leak-texture-52-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478B180, Name: leak-texture-52-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747975E0, Name: leak-buffer-52-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77479A520, Name: leak-buffer-52-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774771280, Name: leak-texture-53-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478D100, Name: leak-texture-53-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774772EF0, Name: leak-texture-53-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478A700, Name: leak-texture-53-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E774798D80, Name: leak-buffer-53-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747981B0, Name: leak-buffer-53-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E774773710, Name: leak-texture-54-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478D3A0, Name: leak-texture-54-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B2310, Name: leak-texture-54-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478A9A0, Name: leak-texture-54-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E77479AD00, Name: leak-buffer-54-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747971F0, Name: leak-buffer-54-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B3350, Name: leak-texture-55-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478DB80, Name: leak-texture-55-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B2F40, Name: leak-texture-55-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478DE20, Name: leak-texture-55-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747979D0, Name: leak-buffer-55-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C35E0, Name: leak-buffer-55-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B2720, Name: leak-texture-56-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478A1C0, Name: leak-texture-56-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B0EC0, Name: leak-texture-56-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478B420, Name: leak-texture-56-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C1A50, Name: leak-buffer-56-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C2E00, Name: leak-buffer-56-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B12D0, Name: leak-texture-57-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E77478AC40, Name: leak-texture-57-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B1F00, Name: leak-texture-57-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747C7740, Name: leak-texture-57-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C39D0, Name: leak-buffer-57-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C31F0, Name: leak-buffer-57-3, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B2B30, Name: leak-texture-58-0, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747C79E0, Name: leak-texture-58-0.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Texture2D at 0x000001E7747B0290, Name: leak-texture-58-3, Refcount: 1, IntRef: 1
+	Live ID3D11ShaderResourceView at 0x000001E7747C8460, Name: leak-texture-58-3.srv, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C0A90, Name: leak-buffer-58-0, Refcount: 1, IntRef: 0
+	Live ID3D11Buffer at 0x000001E7747C1270, Name: leak-buffer-58-3, Refcount: 1, IntRef: 0
+Live                  ID3D11Context :      1
+Live                 IDXGISwapChain :      1
+Live         ID3D11RenderTargetView :      1
+Live         ID3D11DepthStencilView :      1
+Live                   ID3D11Buffer :     79
+Live                ID3D11Texture2D :     78
+Live       ID3D11ShaderResourceView :     78
+
+[Стабильно · t = 15.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 1966080 байт / 18 об.
+[Стабильно · t = 16.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 17.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 18.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 19.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 20.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 21.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 22.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 23.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 24.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 25.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 26.1 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 27.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 28.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 29.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 30.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 31.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 32.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
+[Стабильно · t = 33.2 c] 28.77 МиБ · 238 объектов (текстур 78, буферов 79) · дельта за секунду: 0 байт / 0 об.
