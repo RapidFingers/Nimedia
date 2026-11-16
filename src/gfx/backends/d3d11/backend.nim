@@ -95,6 +95,7 @@ type
     backbufferTexture*: Texture
     RTV*: pointer
     depthTexture*: Texture
+
     DSV*: pointer
     uniformBuffer*: pointer
       ## b0: один буфер на кадр, переписывается с DISCARD.
@@ -489,11 +490,22 @@ proc createSwapChain(b: D3DBackend) =
     desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM
     desc.SampleDesc.Count = 1
     desc.SampleDesc.Quality = 0
-    desc.BufferUsage = 0x20'u32 # DXGI_USAGE_RENDER_TARGET_OUTPUT
+    desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT
     desc.BufferCount = 2
-    desc.Scaling = 0'u32        # DXGI_SCALING_STRETCH
-    desc.SwapEffect = 1'u32     # DXGI_SWAP_EFFECT_DISCARD
-    desc.AlphaMode = 0'u32
+    desc.Scaling = DXGI_SCALING_STRETCH
+    # Перевёрнутая модель (flip model) — единственная, которую Microsoft
+    # рекомендует с Windows 8, и единственная, у которой DXGI не держит
+    # системную копию буферов.
+    #
+    # Здесь была ошибка: стояло 1, то есть DXGI_SWAP_EFFECT_SEQUENTIAL, а
+    # комментарий обещал DISCARD. Модель bitblt (DISCARD и SEQUENTIAL)
+    # держит КОПИЮ каждого буфера в системной памяти, чтобы Present мог её
+    # скопировать, если формат не совпал. При пересоздании буферов на каждой
+    # смене размера окна эта копия выделялась заново и не возвращалась:
+    # 35 МБ на цикл «развернуть/вернуть» в 1920x1017, до 150 МБ за десяток
+    # ресайзов. Flip-модель отдаёт буфер напрямую, копии нет.
+    desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD
+    desc.AlphaMode = DXGI_ALPHA_MODE_IGNORE
     desc.Flags = 0'u32
     var chain: pointer
     hr(dxgiFactoryCreateSwapChainForHwnd(factory, b.device, b.window.handle,
