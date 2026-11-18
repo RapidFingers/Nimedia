@@ -72,6 +72,24 @@ type
     bottomSideBearing*: int32
     verticalOriginY*: int32
 
+  DWRITE_MATRIX* {.bycopy.} = object
+    ## Матрица 2x3 для GlyphRunAnalysis: та же раскладка, что у D2D.
+    m11*, m12*, m21*, m22*, dx*, dy*: float32
+
+  DWRITE_RENDERED_GLYPH_METRICS* = object
+    ## Метрики одного отрисованного глифа.
+    blackBox*: array[4, int32]
+      ## left, top, right, bottom — чёрный ящик глифа в пикселях текстуры.
+    baseGlyph*: uint16
+
+  DWRITE_GLYPH_RUN_DESCRIPTION* = object
+    ## Описание прогона: часть необязательна, при отрисовке можно nil.
+    localeName*: ptr uint16
+    string*: ptr uint16
+    stringLength*: uint32
+    clusterMap*: ptr uint16
+    textPosition*: uint32
+
   DXGI_SAMPLE_DESC* = object
     Count*: uint32
     Quality*: uint32
@@ -284,6 +302,12 @@ const
     Data4: [0xb0'u8, 0x8b, 0xeb, 0xbf, 0x97, 0x8d, 0xf0, 0x41])
   IID_IDWriteFactory* = GUID(Data1: 0xb859ee5a'u32, Data2: 0xd838'u16, Data3: 0x4b5b'u16,
     Data4: [0xa2'u8, 0xe8, 0x1a, 0xdc, 0x7d, 0x93, 0xdb, 0x48])
+  IID_IDWriteGlyphRunAnalysis* = GUID(Data1: 0x7d97dbf7'u32, Data2: 0xe085'u16,
+    Data3: 0x42d4'u16,
+    Data4: [0x81'u8, 0xe3, 0x76, 0x89, 0x78, 0x28, 0x3e, 0x49])
+  IID_IDWriteRenderingParams* = GUID(Data1: 0x2f0da53a'u32, Data2: 0x2add'u16,
+    Data3: 0x47cd'u16,
+    Data4: [0x9f'u8, 0xee, 0xd9, 0x7a, 0x3d, 0x4a, 0x8f, 0x11])
   IID_IDXGIDevice* = GUID(Data1: 0x54ec77fa'u32, Data2: 0x1377'u16, Data3: 0x44e6'u16,
     Data4: [0x8c'u8, 0x32, 0x88, 0xfd, 0x5f, 0x44, 0xc8, 0x4c])
   IID_IDXGIAdapter3* = GUID(Data1: 0x645967a4'u32, Data2: 0x1392'u16,
@@ -752,6 +776,93 @@ proc dwriteCreateFaceFromFile*(factory: pointer; fontFile: pointer;
   cast[DWriteCreateFontFaceProc](comSlot(factory, 9))(
     factory, faceType, 1'u32, addr files[0], 0'u32,
     DWRITE_FONT_SIMULATIONS_NONE, face)
+
+# ---------------------------------------------------------------------------
+# Растеризация глифов самим DirectWrite
+# ---------------------------------------------------------------------------
+#
+# IDWriteFactory::CreateGlyphRunAnalysis даёт объект, который умеет отдать
+# ГОТОВУЮ альфа-текстуру прогона (CreateAlphaTexture). Это собственный
+# растеризатор DirectWrite — тот же, что рисует текст в Windows, — и он
+# работает без D3D и без Direct2D: только CPU.
+#
+# Поэтому он и годится в эталон: наш вывод сравнивается с тем, что делает
+# система, а не с ещё одной нашей реализацией.
+
+type
+  DWRITE_RECT* {.bycopy.} = object
+    ## Прямоугольник DirectWrite в пикселях: поля ЦЕЛЫЕ, как у Win32 RECT.
+    ##
+    ## Не D2D1_RECT_F: у Direct2D тот же прямоугольник дробный, и подмена
+    ## одного другим не падает, а даёт мусор — бокс читался как нулевой, а
+    ## альфа-текстура возвращала E_INVALIDARG.
+    left*, top*, right*, bottom*: int32
+  DWriteFactoryCreateGlyphRunAnalysisProc* = proc(self: pointer;
+    run: ptr DWRITE_GLYPH_RUN; pixelsPerDip: float32;
+    transform: ptr DWRITE_MATRIX;
+    renderingMode: uint32; measuringMode: uint32;
+    baselineOriginX, baselineOriginY: float32;
+    analysis: ptr pointer): HRESULT {.stdcall.}
+  DWriteGlyphRunAnalysisCreateAlphaTextureProc* = proc(self: pointer;
+    textureType: uint32; bounds: ptr DWRITE_RECT;
+    texture: pointer; textureSize: uint32): HRESULT {.stdcall.}
+
+const
+  DWRITE_RENDERING_MODE_DEFAULT* = 0'u32
+  DWRITE_RENDERING_MODE_ALIASED* = 1'u32
+  DWRITE_RENDERING_MODE_GDI_CLASSIC* = 2'u32
+  DWRITE_RENDERING_MODE_GDI_NATURAL* = 3'u32
+  DWRITE_RENDERING_MODE_NATURAL* = 4'u32
+  DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC* = 5'u32
+  DWRITE_RENDERING_MODE_OUTLINE* = 6'u32
+
+  DWRITE_TEXTURE_ALIASED_1x1* = 0'u32
+  DWRITE_TEXTURE_CLEARTYPE_3x1* = 1'u32
+
+proc dwriteFactoryCreateGlyphRunAnalysis*(factory: pointer;
+    run: ptr DWRITE_GLYPH_RUN; pixelsPerDip: float32;
+    transform: ptr DWRITE_MATRIX;
+    renderingMode: uint32; measuringMode: uint32;
+    baselineOriginX, baselineOriginY: float32;
+    analysis: ptr pointer): HRESULT =
+  ## Анализ прогона: по нему DirectWrite отдаёт готовую альфа-текстуру.
+  ##
+  ## Порядок аргументов — как в dwnode.h: режимы идут ДО базовой точки.
+  ## Перепутать их легко, а ошибка выглядит как E_INVALIDARG без пояснений.
+  ##
+  ## pixelsPerDip = 1.0 соответствует 96 DPI; при другом значении системный
+  ## растеризатор масштабирует кегль, и сравнение с нашей картинкой
+  ## потеряло бы смысл.
+  cast[DWriteFactoryCreateGlyphRunAnalysisProc](comSlot(factory, 23))(
+    factory, run, pixelsPerDip, transform, renderingMode, measuringMode,
+    baselineOriginX, baselineOriginY, analysis)
+
+proc dwriteAnalysisAlphaTexture*(analysis: pointer; bounds: DWRITE_RECT;
+                                 texture: ptr uint8; textureSize: uint32;
+                                 textureType = DWRITE_TEXTURE_ALIASED_1x1): HRESULT =
+  ## Альфа-текстура прогона.
+  ##
+  ## textureSize — размер буфера в БАЙТАХ, не в пикселях: DirectWrite сам
+  ## проверяет, что его хватает, и возвращает ошибку при нехватке.
+  ##
+  ## textureType решает, что лежит в буфере: у ALIASED один байт на пиксель,
+  ## у CLEARTYPE — ТРИ, по одному на субпиксель. Сглаженные режимы рендеринга
+  ## пустую одноканальную текстуру отдают без ошибки, поэтому режим обязан
+  ## соответствовать запрошенному рендерингу.
+  cast[DWriteGlyphRunAnalysisCreateAlphaTextureProc](comSlot(analysis, 4))(
+    analysis, textureType, unsafeAddr bounds,
+    cast[pointer](texture), textureSize)
+
+proc dwriteAnalysisTextureBounds*(analysis: pointer; bounds: var DWRITE_RECT;
+                                  textureType = DWRITE_TEXTURE_ALIASED_1x1) =
+  ## Чёрный ящик прогона: область, которую займёт альфа-текстура.
+  ##
+  ## Метод возвращает RECT через указатель, поэтому исключения здесь не
+  ## нужны: при ошибке остаётся нулевой прямоугольник.
+  type GetAlphaTextureBoundsProc = proc(self: pointer; textureType: uint32;
+    bounds: ptr DWRITE_RECT): HRESULT {.stdcall.}
+  discard cast[GetAlphaTextureBoundsProc](comSlot(analysis, 3))(
+    analysis, textureType, addr bounds)
 
 # ---------------------------------------------------------------------------
 # DXGI
