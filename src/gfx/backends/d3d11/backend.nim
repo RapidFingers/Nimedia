@@ -492,7 +492,6 @@ proc createSwapChain(b: D3DBackend) =
     desc.SampleDesc.Quality = 0
     desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT
     desc.BufferCount = 2
-    desc.Scaling = DXGI_SCALING_NONE
     # Перевёрнутая модель (flip model) — единственная, которую Microsoft
     # рекомендует с Windows 8, и единственная, у которой DXGI не держит
     # системную копию буферов.
